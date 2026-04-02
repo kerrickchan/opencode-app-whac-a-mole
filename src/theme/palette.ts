@@ -1,0 +1,18 @@
+export const palette = {
+  backgroundTop: '#1f0f42',
+  backgroundBottom: '#140b2d',
+  panel: '#25144e',
+  panelAlt: '#36206f',
+  board: '#4f2ca5',
+  boardShadow: '#2d135f',
+  hole: '#1a093b',
+  holeRim: '#6a49cb',
+  text: '#f8efff',
+  textMuted: '#c8b9f2',
+  accent: '#59f0cc',
+  accentStrong: '#33d9ad',
+  warning: '#ffd166',
+  gold: '#ffcf54',
+  goldDeep: '#ff9f1c',
+  danger: '#ff5c8a',
+} as const;

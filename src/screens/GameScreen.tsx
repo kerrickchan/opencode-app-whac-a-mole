@@ -113,16 +113,22 @@ export function GameScreen() {
     handledGameOverRef.current = true;
 
     void (async () => {
-      const bestScore = await loadBestScore();
+      try {
+        const bestScore = await loadBestScore();
 
-      if (state.score > bestScore) {
-        await saveBestScore(state.score);
+        if (state.score > bestScore) {
+          await saveBestScore(state.score);
+        }
+      } catch (error) {
+        // Best score persistence failed; proceed to result screen anyway.
+        // Optionally log the error for debugging:
+        // console.error('Failed to load/save best score', error);
+      } finally {
+        router.replace({
+          pathname: '/result',
+          params: { finalScore: String(state.score) },
+        });
       }
-
-      router.replace({
-        pathname: '/result',
-        params: { finalScore: String(state.score) },
-      });
     })();
   }, [router, state.score, state.status]);
 

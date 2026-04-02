@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Whac A Mole",
+    "slug": "app-whac-a-mole",
+    "scheme": "appwhacamole",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

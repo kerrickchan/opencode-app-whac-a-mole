@@ -1,7 +1,9 @@
 import type { DifficultyTier } from '../types/gameTypes';
 
 export const GAME_CONFIG = {
-  boardSize: 9,
+  boardColumns: 3,
+  boardRows: 3,
+  boardSize: 3 * 3,
   countdownMs: 3000,
   gameDurationMs: 30000,
   timerTickMs: 100,

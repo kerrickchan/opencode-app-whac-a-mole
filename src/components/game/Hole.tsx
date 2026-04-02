@@ -6,15 +6,16 @@ import { palette } from '@/theme/palette';
 type HoleProps = {
   mole: Mole | null;
   onPress: () => void;
+  size: number;
 };
 
-export function Hole({ mole, onPress }: HoleProps) {
+export function Hole({ mole, onPress, size }: HoleProps) {
   const isGold = mole?.type === 'gold';
 
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }: PressableStateCallbackType) => [styles.hole, pressed && styles.holePressed]}
+      style={({ pressed }: PressableStateCallbackType) => [styles.hole, { height: size, width: size }, pressed && styles.holePressed]}
     >
       <View style={styles.rim}>
         <View style={styles.innerHole}>
@@ -33,8 +34,6 @@ export function Hole({ mole, onPress }: HoleProps) {
 
 const styles = StyleSheet.create({
   hole: {
-    aspectRatio: 1,
-    flex: 1,
   },
   holePressed: {
     transform: [{ scale: 0.98 }],
